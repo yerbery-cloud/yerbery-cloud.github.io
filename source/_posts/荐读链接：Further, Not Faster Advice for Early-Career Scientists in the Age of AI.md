@@ -1,5 +1,5 @@
 ---
-title: 荐读(链接)：Further, Not Faster: Advice for Early-Career Scientists in the Age of AI
+title: 荐读(链接)：Further, Not Faster： Advice for Early-Career Scientists in the Age of AI
 date: 2026-12-13 20:46:00
 categories:
   - 杂记
