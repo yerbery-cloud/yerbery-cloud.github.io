@@ -1,6 +1,6 @@
 ---
 title: Enter AI Serving
-subtitle: Orca, Distserve, vlllm, sglang
+subtitle: Orca, Distserve, vllm, sglang
 date: 2026-12-24 14:00:00
 
 categories:
@@ -123,9 +123,7 @@ Self-Attention 使 Token 之间发生信息交互。Q（Query）表示当前 Tok
 
 
 $$
-
 \operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}+M\right)V
-
 $$
 
   
@@ -136,9 +134,7 @@ FFN 独立地对每个 Token 的表示进行非线性变换。以 Qwen、Llama �
 
 
 $$
-
 \operatorname{FFN}(x)=W_{down}[\operatorname{SiLU}(W_{gate}x)\odot (W_{up}x)]
-
 $$
 
   
@@ -185,18 +181,14 @@ GPU 适合大规模并行计算。神经网络包含大量矩阵乘法及逐元�
   
 
 $$
-
 AI=\frac{FLOPs}{Bytes}
-
 $$
 
 理想 Roofline 上限：
   
 
 $$
-
 P\le\min(P_{peak}, BW\times AI)
-
 $$
 
 当 $AI<P_{peak}/BW$ 时，理论上更容易受带宽限制；反之更容易受算力限制。实际性能还取决于 Kernel、并行度、访存模式等。例：100 TFLOPS、1 TB/s 的理想 GPU 平衡点为 100 FLOP/Byte；AI 为 20 时理论上限为 20 TFLOPS。
@@ -233,9 +225,7 @@ KV Cache 是一种以存储换计算的推理机制。在标准因果注意力�
 对于层数、KV Head 数量及 Head Dimension 一致的标准 Transformer，未压缩、无共享情况下的总理论缓存大小为：
 
 $$
-
 M_{KV}=2L H_{KV}d_h b\sum_{i=1}^{B}S_i
-
 $$
 
 其中 2 代表 K 和 V，$L$ 为层数，$H_{KV}$ 为 KV Head 数量，$d_h$ 为 Head Dimension，$b$ 为每元素字节数，$S_i$ 为第 i 个请求已缓存的序列长度。若所有请求等长，则 $\sum S_i=B\times S$。
@@ -267,9 +257,7 @@ $$
   
 
 $$
-
 q=\operatorname{clip}(\operatorname{round}(x/s),q_{min},q_{max}),\quad \hat{x}=sq
-
 $$
 
   
@@ -374,27 +362,19 @@ Serving 系统的评价不仅关注生成速度，也需要考虑并发负载、
   
 
 $$
-
 TTFT=t_1-t_0
-
 $$
 
 $$
-
 ITL_i=t_i-t_{i-1},\quad i\ge2
-
 $$
 
 $$
-
 TPOT=\frac{t_N-t_1}{N-1},\quad N>1
-
 $$
 
 $$
-
 E2E\ Latency=t_N-t_0=TTFT+(N-1)TPOT
-
 $$
 
 TTFT 含排队、网络和服务端前后处理等开销；不等于纯 Prefill 时间。TPOT 是单请求首 Token 之后的平均每 Token 时间。ITL 表示连续 Token 到达间隔；实际流式系统一次可能返回多个 Token，测量口径需注明。
@@ -427,9 +407,7 @@ P50 是中位数，P95/P99 表示相应分位数，用于观察 Tail Latency。
   
 
 $$
-
 PPL=\exp\left(-\frac{1}{T}\sum_{i=1}^{T}\log p(x_i\mid x_{<i})\right)
-
 $$
 
 比较优化前后系统时，应控制模型、硬件、框架版本、输入输出长度、请求到达分布、采样设置、缓存冷暖状态及测量时长等因素。记录错误率、重复实验结果、平均值与分位数；如果比较量化模型，还应报告质量变化。不能只用单一 Batch Size 或平均吞吐量判断 Serving 系统的整体优劣。
